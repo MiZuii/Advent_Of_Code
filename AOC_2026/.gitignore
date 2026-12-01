@@ -1,0 +1,9 @@
+# Cargo build output
+target/
+
+# Rustfmt backup files
+*.rs.bk
+
+# Local Advent of Code puzzle inputs
+input.txt
+*.txt
