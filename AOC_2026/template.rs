@@ -1,7 +1,7 @@
 use std::fs::File;
 use std::io::Read;
 
-fn solution<T> (input: String) -> Option<T> {
+fn solution(input: String) -> Option<String> {
     None
 }
 
@@ -10,7 +10,7 @@ fn main() {
     let mut si: String = String::new();
     let _ = f.read_to_string(&mut si).expect("Failed to read input");
 
-    let res = solution::<u64>(si.into());
+    let res = solution(si.into());
     match res {
         Some(answer) => { println!("{answer}"); }
         None => { println!("answer not returned!"); }
