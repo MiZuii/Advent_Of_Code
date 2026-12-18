@@ -2,7 +2,52 @@ use std::fs::File;
 use std::io::Read;
 
 fn sorted_extend(accs: &mut Vec<(i128, i128)>, extension: Vec<(i128, i128)>) {
+    let mut ai = 0;
+    let mut ei = 0;
+    while ei < extension.len() {
+        
+        if ai >= accs.len() {
+            accs.push(extension[ei]);
+            ei += 1;
+            continue;
+        }
 
+        let cur = accs.get_mut(ai).unwrap();
+        let ext = extension.get(ei).unwrap();
+
+        if ext.0 < cur.0 {
+            accs.insert(ai, *ext);
+            ei += 1;
+            continue;
+        }
+
+        if ext.0 == cur.0 {
+            if ext.1 < cur.1 {
+                accs.insert(ai, *ext);
+                ei += 1;
+                continue;
+            }
+        }
+
+        ai += 1;
+    }
+
+    // merge
+    let mut i = 0;
+    while i + 1 < accs.len() {
+        
+        let j = i + 1;
+        if accs[i].1 + 1 < accs[j].0 {
+            // interfals do not overlap
+            i += 1;
+            continue;
+        } else {
+            let tmp  = accs[j].1;
+            let cur = accs.get_mut(i).unwrap();
+            cur.1 = tmp;
+            accs.remove(j);
+        }
+    }
 }
 
 fn solution(input: String) -> Option<String> {
@@ -112,7 +157,10 @@ fn solution(input: String) -> Option<String> {
         }
     }
 
-    Some(format!("{:?}", accs.len()))
+    Some(format!("{:?}", accs.iter()
+        .map(|e| e.1 - e.0 + 1)
+        .sum::<i128>()
+    ))
 }
 
 fn main() {
